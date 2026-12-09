@@ -1,0 +1,11 @@
+{
+  "window": [
+    "2018-10-24 00:00:00",
+    "2018-12-08 00:00:00"
+  ],
+  "users": 200,
+  "fraud_users": 40,
+  "stream_rows": 27278,
+  "stream_frauds": 324,
+  "seed_rows": 16220
+}

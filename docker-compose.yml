@@ -1,0 +1,68 @@
+name: fraud-pipeline
+
+services:
+  kafka:
+    image: apache/kafka:3.8.0
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_NUM_PARTITIONS: 3
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list"]
+      interval: 5s
+      timeout: 10s
+      retries: 20
+
+  mongo:
+    image: mongo:7.0
+    ports: ["27017:27017"]          # also reachable from Power BI / Compass on the host
+    volumes: [mongo-data:/data/db]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      retries: 20
+
+  producer:
+    build: ./producer
+    depends_on:
+      kafka: {condition: service_healthy}
+      spark: {condition: service_started}
+    environment:
+      KAFKA_BOOTSTRAP: kafka:9092
+      RATE_PER_SEC: ${RATE_PER_SEC:-20}
+      LOOP: ${LOOP:-false}
+    volumes: [./data:/data:ro]
+
+  spark:
+    build: ./spark
+    depends_on:
+      kafka: {condition: service_healthy}
+      mongo: {condition: service_healthy}
+    environment:
+      KAFKA_BOOTSTRAP: kafka:9092
+      MONGO_URI: mongodb://mongo:27017
+      TRIGGER_SECONDS: ${TRIGGER_SECONDS:-5}
+    volumes:
+      - ./data:/data:ro
+      - ./model:/app/model:ro
+    ports: ["4040:4040"]            # Spark UI
+
+  dashboard:
+    build: ./dashboard
+    depends_on:
+      mongo: {condition: service_healthy}
+    environment:
+      MONGO_URI: mongodb://mongo:27017
+    ports: ["8501:8501"]
+
+volumes:
+  mongo-data:
