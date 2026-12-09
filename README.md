@@ -79,9 +79,29 @@ used longer ago counts as "new" (`is_new_merchant`).
 
 ## Power BI
 
-`powerbi/` has the scored results exported from MongoDB (`scored_transactions.csv`, `actions.csv`) and a step-by-step
-guide to build the Power BI report: data load, DAX measures (alert rate, precision, recall, fraud money stopped),
-four report pages, and the insights with their corrective actions. See [powerbi/README.md](powerbi/README.md).
+The project has two dashboards with different jobs:
+
+| Dashboard | Data | Purpose |
+|---|---|---|
+| Streamlit (http://localhost:8501) | Reads MongoDB live every 3 s | **Real-time** monitoring while the stream runs |
+| Power BI report | The full replay exported from MongoDB (`powerbi/scored_transactions.csv`) | Insights and corrective actions over the whole run |
+
+**Why Power BI uses an export:** Power BI's MongoDB connector (Atlas SQL interface) only reads MongoDB Atlas or
+MongoDB Enterprise Advanced, not the Community MongoDB in this Docker stack. It also needs the Atlas SQL ODBC
+driver, and an on-premises data gateway to refresh in the Power BI service
+([Microsoft docs](https://learn.microsoft.com/en-us/power-query/connectors/mongodb-atlas-sql-interface),
+[MongoDB docs](https://www.mongodb.com/docs/sql-interface/connect/power-bi/)). So the export
+(`tools/export_for_powerbi.py`) reads MongoDB and writes a CSV for Power BI. It also removes duplicate replays, so the
+report counts each transaction once. Streamlit covers the real-time part.
+
+The report "Fraud Detection - Insights and Corrective Actions" is built in the Power BI service. It has 4 KPI cards,
+alert rate by merchant region, the actions taken, alerts by hour, an alerts table and an insights panel.
+[powerbi/README.md](powerbi/README.md) describes it and how to rebuild it, including DAX measures for precision,
+recall and fraud money stopped.
+
+## Demo
+
+[DEMO.md](DEMO.md) is the step-by-step demo: the commands, what to show at each step, and answers to likely questions.
 
 ## Layout
 
