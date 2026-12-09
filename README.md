@@ -77,10 +77,11 @@ Result on 5,330 streamed transactions: **97.2 % identical score, 99.96 % same al
 The small difference is expected: streaming keeps only the last 30 transactions per card, so a merchant last
 used longer ago counts as "new" (`is_new_merchant`).
 
-## Power BI (optional)
+## Power BI
 
-The dashboard above is the real-time view. To build a Power BI report on the same data, connect Power BI to
-MongoDB at `localhost:27017`, database `fraud`, collection `scored` (with the MongoDB ODBC / BI connector).
+`powerbi/` has the scored results exported from MongoDB (`scored_transactions.csv`, `actions.csv`) and a step-by-step
+guide to build the Power BI report: data load, DAX measures (alert rate, precision, recall, fraud money stopped),
+four report pages, and the insights with their corrective actions. See [powerbi/README.md](powerbi/README.md).
 
 ## Layout
 
@@ -91,5 +92,6 @@ spark/      Spark streaming job + Dockerfile with the Kafka connector
 dashboard/  Streamlit dashboard
 model/      Phase 1 model, threshold and feature code
 data/       replay sample
-tools/      make_sample.py, verify_offline.py
+powerbi/    data export + Power BI report guide
+tools/      make_sample.py, verify_offline.py, export_for_powerbi.py
 ```

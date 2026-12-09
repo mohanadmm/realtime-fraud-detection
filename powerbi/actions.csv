@@ -1,0 +1,5 @@
+action,severity,rule,corrective_action
+BLOCK_CARD,1,p >= 0.90,Block the card now and call the customer
+HOLD_AND_VERIFY,2,0.75 <= p < 0.90,Hold the payment and ask the customer to confirm (OTP / app push)
+ANALYST_REVIEW,3,0.40 <= p < 0.75,"Approve, but queue for an analyst to review today"
+APPROVE,4,p < 0.40,Approve
