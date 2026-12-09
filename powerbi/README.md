@@ -16,7 +16,24 @@ docker compose exec dashboard python /app/export_for_powerbi.py
 docker compose cp dashboard:/tmp/powerbi/. powerbi/
 ```
 
-## Build the report (about 15 minutes)
+## The built report (Power BI service)
+
+A one-page report, **"Fraud Detection - Insights and Corrective Actions"**, is saved in the author's Power BI
+workspace. It reads `scored_transactions.csv` from this repository (Text/CSV connector, GitHub raw URL), so it
+shows the same numbers as the files here.
+
+| Area | What it shows |
+|---|---|
+| Top cards | Transactions scored 27,278 · Actual frauds 324 · Fraud alerts 409 · Frauds caught by model 115 |
+| Alert rate by merchant region | Foreign merchants alert most (16%), online next (10%), in-state near 0% |
+| Transactions by action | The corrective actions taken: ANALYST_REVIEW 1,107 · HOLD_AND_VERIFY 290 · BLOCK_CARD 119 |
+| Fraud alerts by hour | When alerts happen during the day |
+| Alerts table | One row per alerted transaction: id, action, fraud score, amount, region, reasons |
+| Insights panel | The findings below and the action for each score band |
+
+Viewing it needs a Power BI sign-in in the same workspace; for the demo, open it from the presenter's account.
+
+## Build the report yourself (about 15 minutes)
 
 **Power BI Desktop (Windows):** Home → Get data → Text/CSV → `scored_transactions.csv` → Load. Repeat for
 `actions.csv`. In Model view, link `actions[action]` → `scored_transactions[action]` (one-to-many).
