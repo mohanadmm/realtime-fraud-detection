@@ -81,7 +81,7 @@ Switch to the Power BI tab.
 **Say:**
 - "Power BI shows the full replay of 27,278 transactions after it finished, exported from MongoDB."
 - "Main findings: online is 11% of traffic but 77% of alerts, and foreign merchants have a 15.8% alert rate."
-- "The model caught 115 of the 324 frauds, which stopped 50% of the fraud money."
+- "The header gives the main finding: the model caught 115 of the 324 frauds (35%), and most missed frauds are foreign payments (orange bars)."
 - "Each score band has an action: BLOCK_CARD, HOLD_AND_VERIFY or ANALYST_REVIEW."
 - "Next steps: extra verification for online and foreign payments, and retraining on small foreign charges, which is where the missed frauds are."
 

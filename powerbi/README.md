@@ -24,14 +24,21 @@ shows the same numbers as the files here.
 
 ![Power BI report](report.png)
 
+The page follows the course visualisation lecture (ADS4106, Lecture 10): one message in the header, chart
+titles that state the finding, navy for normal values and orange only for what needs attention (missed fraud,
+recommended actions), axes from zero with titles, and the data source at the bottom. The colours are in
+[`theme.json`](theme.json) (navy on white 11.3:1, orange on white 5.2:1; WCAG minimum 4.5:1).
+
 | Area | What it shows |
 |---|---|
+| Header | "Fraud clusters abroad, and the model catches only 35% of all fraud"; data range and audience |
 | Top cards | Transactions scored 27,278 · Actual frauds 324 · Fraud alerts 409 · Frauds caught by model 115 |
-| Alert rate by merchant region | Foreign merchants alert most (16%), online next (10%), in-state near 0% |
-| Transactions by action | The corrective actions taken: ANALYST_REVIEW 1,107 · HOLD_AND_VERIFY 290 · BLOCK_CARD 119 |
-| Fraud alerts by hour | When alerts happen during the day |
-| Alerts table | One row per alerted transaction: action, fraud score, amount, region, reasons |
-| Insights panel | The findings below and the action for each score band |
+| Region filter | Filters every visual by merchant region |
+| Most missed frauds are foreign payments | Frauds caught vs missed per merchant region (stacked bar) |
+| Most flagged payments need a person to review | Alerts by action: ANALYST_REVIEW 1,107 · HOLD_AND_VERIFY 290 · BLOCK_CARD 119 |
+| Alerts rose through November | Fraud alerts per day, 24 Oct – 7 Dec 2018 |
+| Payments to block or hold now | Alerted transactions: action, score, amount, why it was flagged |
+| Side panel | What the data shows → recommended actions → what to read with care |
 
 Viewing it needs a Power BI sign-in in the same workspace; for the demo, open it from the presenter's account.
 

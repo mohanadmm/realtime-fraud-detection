@@ -1,0 +1,133 @@
+{
+  "name": "Fraud navy-orange (Lecture 10)",
+  "dataColors": [
+    "#1F3A68",
+    "#B84A0E",
+    "#5B6B82",
+    "#3D6FB0",
+    "#8A5A00",
+    "#2F7D8C",
+    "#7A8CA5",
+    "#14284A"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1B2433",
+  "foregroundNeutralSecondary": "#3B4658",
+  "foregroundNeutralTertiary": "#5B6B82",
+  "backgroundLight": "#F2F4F8",
+  "backgroundNeutral": "#D5DCE6",
+  "tableAccent": "#1F3A68",
+  "good": "#1F3A68",
+  "neutral": "#5B6B82",
+  "bad": "#B84A0E",
+  "textClasses": {
+    "label": {
+      "fontFace": "'Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif",
+      "fontSize": 10,
+      "color": "#3B4658"
+    },
+    "title": {
+      "fontFace": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
+      "fontSize": 12,
+      "color": "#1B2433"
+    },
+    "callout": {
+      "fontFace": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
+      "fontSize": 24,
+      "color": "#1F3A68"
+    },
+    "header": {
+      "fontFace": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
+      "fontSize": 11,
+      "color": "#1B2433"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "categoryAxis": [
+          {
+            "show": true,
+            "showAxisTitle": true,
+            "labelColor": {
+              "solid": {
+                "color": "#3B4658"
+              }
+            },
+            "titleColor": {
+              "solid": {
+                "color": "#3B4658"
+              }
+            },
+            "fontSize": 10,
+            "titleFontSize": 10
+          }
+        ],
+        "valueAxis": [
+          {
+            "show": true,
+            "showAxisTitle": true,
+            "labelColor": {
+              "solid": {
+                "color": "#3B4658"
+              }
+            },
+            "titleColor": {
+              "solid": {
+                "color": "#3B4658"
+              }
+            },
+            "fontSize": 10,
+            "titleFontSize": 10,
+            "gridlineColor": {
+              "solid": {
+                "color": "#E3E8EF"
+              }
+            }
+          }
+        ],
+        "labels": [
+          {
+            "fontSize": 10
+          }
+        ],
+        "title": [
+          {
+            "fontSize": 12,
+            "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif",
+            "fontColor": {
+              "solid": {
+                "color": "#1B2433"
+              }
+            },
+            "titleWrap": true
+          }
+        ],
+        "legend": [
+          {
+            "fontSize": 10,
+            "labelColor": {
+              "solid": {
+                "color": "#1B2433"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#F2F4F8"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

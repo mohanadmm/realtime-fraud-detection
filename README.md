@@ -94,8 +94,9 @@ driver, and an on-premises data gateway to refresh in the Power BI service
 (`tools/export_for_powerbi.py`) reads MongoDB and writes a CSV for Power BI. It also removes duplicate replays, so the
 report counts each transaction once. Streamlit covers the real-time part.
 
-The report "Fraud Detection - Insights and Corrective Actions" is built in the Power BI service. It has 4 KPI cards,
-alert rate by merchant region, the actions taken, alerts by hour, an alerts table and an insights panel.
+The report "Fraud Detection - Insights and Corrective Actions" is built in the Power BI service. It follows the course
+visualisation lecture: a one-line finding as the header, 4 KPI cards, a region filter, frauds caught vs missed by
+region, alerts by action, alerts per day, a table of payments to block or hold, and a findings → actions panel.
 
 ![Power BI report](powerbi/report.png)
 
