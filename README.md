@@ -96,6 +96,9 @@ report counts each transaction once. Streamlit covers the real-time part.
 
 The report "Fraud Detection - Insights and Corrective Actions" is built in the Power BI service. It has 4 KPI cards,
 alert rate by merchant region, the actions taken, alerts by hour, an alerts table and an insights panel.
+
+![Power BI report](powerbi/report.png)
+
 [powerbi/README.md](powerbi/README.md) describes it and how to rebuild it, including DAX measures for precision,
 recall and fraud money stopped.
 
