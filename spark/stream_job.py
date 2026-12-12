@@ -126,6 +126,16 @@ def action_for(p):
 
 
 def process(batch_df, batch_id):
+    # The batch is used by more than one Spark action below. Persist it so Kafka is read once per batch
+    # (otherwise each action re-reads Kafka and the Spark UI counts every input row twice).
+    batch_df.persist()
+    try:
+        _process_batch(batch_df, batch_id)
+    finally:
+        batch_df.unpersist()
+
+
+def _process_batch(batch_df, batch_id):
     global history
     t0 = time.time()
     raw = batch_df.select(F.from_json(F.col("value").cast("string"), RAW_SCHEMA).alias("j")).select("j.*")
