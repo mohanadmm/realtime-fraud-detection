@@ -6,7 +6,7 @@ Only transactions AFTER the Phase 1 validation cut-off are replayed (the model n
 To keep the demo short and still show fraud, it takes a window of the test period and the cards
 active in it: every user that had fraud in the window plus a random set of other users.
 For each replayed card, its previous 30 transactions go to history_seed.csv.gz so the
-behavioural features start from real history, exactly as in training.
+behavioural features start from actual card history, exactly as in training.
 """
 import json
 import os

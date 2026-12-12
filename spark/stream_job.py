@@ -84,7 +84,7 @@ history = None   # pandas: the last HIST_KEEP cleaned transactions of every card
 
 
 def load_seed_history():
-    """Each replayed card starts with its real transactions from just before the replay window."""
+    """Each replayed card starts with its actual transactions from just before the replay window."""
     global history, TX_COLS
     path = f"{DATA_DIR}/history_seed.csv.gz"
     seed = spark.createDataFrame(pd.read_csv(path, dtype=str).astype(object).where(lambda d: d.notna(), None))

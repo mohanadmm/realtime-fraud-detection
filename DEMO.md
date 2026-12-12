@@ -32,7 +32,7 @@ docker compose exec kafka /opt/kafka/bin/kafka-console-consumer.sh --bootstrap-s
 ```
 
 **Say:**
-- "The producer replays real card transactions in time order, 20 per second, as JSON messages."
+- "The producer replays card transactions from the IBM dataset in time order, 20 per second, as JSON messages."
 - "These transactions are from after the Phase 1 training period, so the model never saw them."
 - "The topic has 3 partitions. Messages are keyed by card, so one card's transactions stay in order."
 
